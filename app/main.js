@@ -42,6 +42,8 @@ function matchPattern(inputLine, pattern) {
     match = true;
 
     while (i <= pattern.length -1 && j <= inputLine.length - 1){
+      if (i == 0 && pattern[0] == '^') i += 1;
+
       if (pattern[i] == '\\'){
         [match, i] = handleEscape(pattern, i, inputLine[j])
       }
@@ -52,6 +54,9 @@ function matchPattern(inputLine, pattern) {
         [match, i] = handleLiterate(pattern[i], inputLine[j]);
       }
       j += 1;
+
+      // Start of string anchor '^'
+      if (pattern[0] == '^' && !match) return false;
 
       if (!match) break;
 
