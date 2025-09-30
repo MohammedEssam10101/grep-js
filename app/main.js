@@ -50,22 +50,28 @@ function matchPattern(inputLine, pattern) {
       else if (pattern[i] == '['){
         [match, i] = handleCharClass(pattern, i, inputLine[j]);
       }
+      else if (pattern[i] == '+'){
+        char = pattern[i-1];
+        while(inputLine[j] == char){
+          j += 1;
+        }
+        j -= 1;
+      }
       else{
         [match, i] = handleLiterate(pattern[i], inputLine[j]);
       }
       j += 1;
 
-      // Start of string anchor '^'
-      if (pattern[0] == '^' && !match) return false;
-
-      if (!match) break;
+      if (pattern[0] == '^' && !match) return false; // Start of string anchor '^', with the First mismatch it should abort
+      if (!match) break; // If a mismatch appears it breaks the current inner loop
       
+      // If finished a pattern to the end & we don't have '$' then it found a matching pattern
       if (i == pattern.length && pattern[pattern.length - 1] != '$') return true;
-      
+
       // End of string anchor '^'
       if (i == pattern.length - 1 && j == inputLine.length && pattern[pattern.length - 1] == '$' && match) return true;
 
-      if (j == inputLine.length && i != pattern.length) break;
+      if (j == inputLine.length && i != pattern.length) break; // If input is done but still have remaining pattern
     }
     index += 1;
   }
