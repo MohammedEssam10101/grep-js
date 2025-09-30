@@ -65,6 +65,9 @@ function matchPattern(inputLine, pattern) {
       else if (pattern[i] == '?'){
         [match, i] = handleLiteral(pattern[i+1], inputLine[j], i+1)
       }
+      else if (pattern[i] == '.'){
+        [match, i] = [true, i+1];
+      }
       else{
         [match, i] = handleLiteral(pattern[i], inputLine[j], i);
       }
