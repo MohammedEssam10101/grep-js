@@ -63,8 +63,10 @@ function matchPattern(inputLine, pattern) {
         [i, j] = handleMatchOneOrMore(pattern, i, inputLine, j);
       }
       else if (pattern[i] == '?'){
-        i++;
-        j--;
+        console.log("i before: ", i);
+        [match, i] = handleLiteral(pattern[i+1], inputLine[j]);
+        console.log("i after: ", i);
+        console.log("match after: ", match);
       }
       else{
         [match, i] = handleLiteral(pattern[i], inputLine[j]);
@@ -73,6 +75,7 @@ function matchPattern(inputLine, pattern) {
 
       if (!match && pattern[i] == '?'){  // Ignore any mismatches if the pattern is followed by '?'
         match = true;
+        j--;
       }
       if (pattern[0] == '^' && !match) return false; // Start of string anchor '^', with the First mismatch it should abort
       if (!match) break; // If a mismatch appears it breaks the current inner loop
