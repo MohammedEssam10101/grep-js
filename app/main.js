@@ -40,11 +40,10 @@ function matchPattern(inputLine, pattern) {
     i = 0;
     j = index;
     match = true;
-    console.log("index: ", inputLine[index], "\n");
+    
     while (i <= pattern.length -1 && j <= inputLine.length - 1){
       if (i == 0 && pattern[0] == '^') i += 1;
-      console.log("pattern: ", pattern[i]);
-      console.log("input: ", inputLine[j]);
+
       if (pattern[i] == '\\'){
         [match, i] = handleEscape(pattern, i, inputLine[j])
       }
@@ -55,7 +54,7 @@ function matchPattern(inputLine, pattern) {
         [match, i] = handleLiterate(pattern[i], inputLine[j]);
       }
       j += 1;
-      if (!match) console.log("\n---------------New Index---------------");
+
       // Start of string anchor '^'
       if (pattern[0] == '^' && !match) return false;
 
