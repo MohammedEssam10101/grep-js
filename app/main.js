@@ -5,6 +5,9 @@ function matchPattern(inputLine, pattern) {
     return inputLine.split("").some((c) => c >= "0" && c <= "9");
   } else if (pattern == "\\w"){
     return inputLine.split("").some( (c) => (c >= '0' && c <= "9") || (c >= 'a' && c<= 'z') || (c >= 'A' && c<= 'Z') || (c === '_') );
+  } else if (pattern[0] == '[' && pattern[pattern.length - 1] == ']'){
+    trimPattern = pattern.slice(1, -1);
+    return inputLine.split("").some( c => trimPattern.includes(c));
   } else {
     throw new Error(`Unhandled pattern ${pattern}`);
   }
@@ -23,8 +26,10 @@ function main() {
   console.error("Logs from your program will appear here");
 
   if (matchPattern(inputLine, pattern)) {
+    console.log("OK");
     process.exit(0);
   } else {
+    console.log("Failed");
     process.exit(1);
   }
 }
