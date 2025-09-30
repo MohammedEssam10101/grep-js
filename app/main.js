@@ -58,9 +58,14 @@ function matchPattern(inputLine, pattern) {
       // Start of string anchor '^'
       if (pattern[0] == '^' && !match) return false;
 
+      // End of string anchor '^'
+      if (pattern[0] == '^' && !match) return false;
+
       if (!match) break;
 
-      if (i == pattern.length) return true;
+      if (i == pattern.length && pattern[pattern.length - 1] != '$') return true;
+
+      if (pattern[pattern.length - 1] == '$' && i == pattern.length - 2 && j == inputLine.length - 1 && !match) return true;
 
       if (j == inputLine.length && i != pattern.length) break;
     }
