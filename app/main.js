@@ -53,13 +53,10 @@ function matchPattern(inputLine, pattern) {
       else if (pattern[i] == '+'){
         char = pattern[i-1];
         while(inputLine[j] == char){
-          console.log("Inside of While loop");
-          console.log("j before: ", j);
           j++;
-          console.log("j after: ", j);
         }
-        console.log("Out of While loop");
         j--;
+        i++;
       }
       else{
         [match, i] = handleLiterate(pattern[i], inputLine[j]);
