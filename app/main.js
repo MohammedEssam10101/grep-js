@@ -17,10 +17,10 @@ function handleCharClass(pattern, i, char){
     match = pattern[i] == char;
   else if (pattern[i+1] == '^'){
     trimPattern = pattern.slice(i+2, pos); 
-    match = !trimPattern.includes(inputLine[j]);
+    match = !trimPattern.includes(char);
   } else {
     trimPattern = pattern.slice(i+1, pos);
-    match = trimPattern.includes(inputLine[j]);
+    match = trimPattern.includes(char);
   }
   return [match, pos+1]
 }
