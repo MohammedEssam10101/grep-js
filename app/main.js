@@ -1,6 +1,8 @@
 function matchPattern(inputLine, pattern) {
   if (pattern.length === 1) {
     return inputLine.includes(pattern);
+  } else if (pattern == "\\d"){
+    return inputLine.split("").some((c) => c >= "0" && c <= "9");
   } else {
     throw new Error(`Unhandled pattern ${pattern}`);
   }
