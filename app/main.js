@@ -39,7 +39,7 @@ function isDigit(char){
 function isWord(char){
   return ( (char >= '0' && char <= "9") || (char >= 'a' && char <= 'z') || (char >= 'A' && char<= 'Z') || (char === '_') );
 }
-function handleLiteral(matchChar, char){
+function handleLiteral(matchChar, char, i){
   return [matchChar == char, i+1];
 }
 
@@ -63,13 +63,10 @@ function matchPattern(inputLine, pattern) {
         [i, j] = handleMatchOneOrMore(pattern, i, inputLine, j);
       }
       else if (pattern[i] == '?'){
-        console.log("i before: ", i);
-        [match, i] = handleLiteral(pattern[i+1], inputLine[j]);
-        console.log("i after: ", i);
-        console.log("match after: ", match);
+        [match, i] = handleLiteral(pattern[i+1], inputLine[j], i+1)
       }
       else{
-        [match, i] = handleLiteral(pattern[i], inputLine[j]);
+        [match, i] = handleLiteral(pattern[i], inputLine[j], i);
       }
       j++;
 
