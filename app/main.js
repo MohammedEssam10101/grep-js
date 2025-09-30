@@ -28,13 +28,16 @@ function handleMatchOneOrMore(pattern, i, inputLine, j){
   char = pattern[i-1];
   while(char == '.' || inputLine[j] == char){
     j++;
+    if (pattern[i+1] == char && inputLine[j] == char && inputLine[j+1] != char)
+      break;
     // This stops as soon as the NEXT pattern char matches in case of wildcards '.'
     if (char == '.' && i + 1 < pattern.length && inputLine[j] == pattern[i + 1]) {
       break;
     }
-
-    if (pattern[i+1] == char && inputLine[j] == char && inputLine[j+1] != char)
+    // This stops as soon as the Input line reaches its end and the pattern isn't complete yet in case of wildcards '.'
+    if (char == '.' && i + 1 < pattern.length && j >= inputLine.length) {
       break;
+    }
   }
   return [i+1, j-1]; // We are decrementing 'j' as it's being incremented in the outer matchPattern function
 }
