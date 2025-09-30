@@ -62,11 +62,18 @@ function matchPattern(inputLine, pattern) {
       else if (pattern[i] == '+'){
         [i, j] = handleMatchOneOrMore(pattern, i, inputLine, j);
       }
+      else if (pattern[i] == '?'){
+        i++;
+        j--;
+      }
       else{
         [match, i] = handleLiteral(pattern[i], inputLine[j]);
       }
-      j += 1;
+      j++;
 
+      if (!match && pattern[i] == '?'){  // Ignore any mismatches if the pattern is followed by '?'
+        match = true;
+      }
       if (pattern[0] == '^' && !match) return false; // Start of string anchor '^', with the First mismatch it should abort
       if (!match) break; // If a mismatch appears it breaks the current inner loop
       
