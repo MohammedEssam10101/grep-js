@@ -24,6 +24,15 @@ function handleCharClass(pattern, i, char){
   }
   return [match, pos+1]
 }
+function handleMatchOneOrMore(pattern, i, inputLine, j){
+  char = pattern[i-1];
+  while(inputLine[j] == char){
+    j++;
+    if (pattern[i+1] == char && inputLine[j] == char && inputLine[j+1] != char)
+      break;
+  }
+  return [i+1, j-1]; // We are decrementing 'j' as it's being incremented in the matchPattern function
+}
 function isDigit(char){
   return char >= '0' && char <= '9';
 }
@@ -51,14 +60,7 @@ function matchPattern(inputLine, pattern) {
         [match, i] = handleCharClass(pattern, i, inputLine[j]);
       }
       else if (pattern[i] == '+'){
-        char = pattern[i-1];
-        while(inputLine[j] == char){
-          j++;
-          if (pattern[i+1] == char && inputLine[j] == char && inputLine[j+1] != char)
-            break;
-        }
-        j--;
-        i++;
+        [i, j] = handleMatchOneOrMore(pattern, i, inputLine, j);
       }
       else{
         [match, i] = handleLiteral(pattern[i], inputLine[j]);
