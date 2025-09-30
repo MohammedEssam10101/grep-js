@@ -1,14 +1,22 @@
 function matchPattern(inputLine, pattern) {
   if (pattern.length === 1) {
     return inputLine.includes(pattern);
-  } else if (pattern == "\\d"){
+  } 
+  else if (pattern == "\\d"){
     return inputLine.split("").some((c) => c >= "0" && c <= "9");
-  } else if (pattern == "\\w"){
+  } 
+  else if (pattern == "\\w"){
     return inputLine.split("").some( (c) => (c >= '0' && c <= "9") || (c >= 'a' && c<= 'z') || (c >= 'A' && c<= 'Z') || (c === '_') );
-  } else if (pattern.startsWith('[') && pattern.endsWith(']')){
+  } 
+  else if (pattern.startsWith("[^") && pattern.endsWith(']')){
+    trimPattern = pattern.slice(2, -1);
+    return inputLine.split("").some( c => !trimPattern.includes(c));
+  } 
+  else if (pattern.startsWith('[') && pattern.endsWith(']')){
     trimPattern = pattern.slice(1, -1);
     return inputLine.split("").some( c => trimPattern.includes(c));
-  } else {
+  } 
+  else {
     throw new Error(`Unhandled pattern ${pattern}`);
   }
 }
