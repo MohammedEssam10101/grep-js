@@ -1,6 +1,41 @@
+function handleEscape(pattern, i, char){
+  switch (pattern[i+1]) {
+    case "d":
+      match = isDigit(char);
+      break;
+    case "w":
+      match = isWord(char);
+      break;
+    default:
+      throw new Error(`Unhandled pattern ${pattern}`);
+  }
+  return [match, i+2];
+}
+function handleCharClass(pattern, i, char){
+  pos = pattern.indexOf(']', i);
+  if(pos == -1) 
+    match = pattern[i] == char;
+  else if (pattern[i+1] == '^'){
+    trimPattern = pattern.slice(i+2, pos); 
+    match = !trimPattern.includes(inputLine[j]);
+  } else {
+    trimPattern = pattern.slice(i+1, pos);
+    match = trimPattern.includes(inputLine[j]);
+  }
+  return [match, pos+1]
+}
+function isDigit(char){
+  return char >= '0' && char <= '9';
+}
+function isWord(char){
+  return ( (char >= '0' && char <= "9") || (char >= 'a' && char <= 'z') || (char >= 'A' && char<= 'Z') || (char === '_') );
+}
+function handleLiterate(matchChar, char){
+  return [matchChar == char, i+1];
+}
+
 function matchPattern(inputLine, pattern) {
   index = 0;
-
   while (index <= inputLine.length -1){
     i = 0;
     j = index;
@@ -8,82 +43,25 @@ function matchPattern(inputLine, pattern) {
 
     while (i <= pattern.length -1 && j <= inputLine.length - 1){
       if (pattern[i] == '\\'){
-        switch (pattern[i+1]) {
-          case "d":
-            match = inputLine[j] >= '0' && inputLine[j] <= '9';
-            break;
-          case "w":
-            match = ( (inputLine[j] >= '0' && inputLine[j] <= "9") || (inputLine[j] >= 'a' && inputLine[j]<= 'z') || (inputLine[j] >= 'A' && inputLine[j]<= 'Z') || (inputLine[j] === '_') );
-            break;
-        
-          default:
-            throw new Error(`Unhandled pattern ${pattern}`);
-            break;
-        }
-
-        i += 2;
+        [match, i] = handleEscape(pattern, i, inputLine[j])
       }
       else if (pattern[i] == '['){
-        pos = pattern.indexOf(']', i);
-        console.log("index of '[' is: ", pos);
-
-        if (pattern[i+1] == '^'){
-          trimPattern = pattern.slice(i+2, pos);
-          console.log("trimmed pattern: ", trimPattern);
-          
-          match = !trimPattern.includes(inputLine[j]);
-        }
-        else {
-          trimPattern = pattern.slice(i+1, pos);
-          console.log("trimmed pattern: ", trimPattern);
-
-          match = trimPattern.includes(inputLine[j]);
-          console.log("match: ", match);
-        }
-
-        i = pos + 1;
+        [match, i] = handleCharClass(pattern, i, inputLine[j]);
       }
       else{
-        match = pattern[i] == inputLine[j];
-
-        i += 1;
+        [match, i] = handleLiterate(pattern[i], inputLine[j]);
       }
-
       j += 1;
 
-      if (!match)
-        break;
+      if (!match) break;
 
-      if (i == pattern.length)
-        return true;
+      if (i == pattern.length) return true;
 
-      if (j == inputLine.length && i != pattern.length)
-        break;
+      if (j == inputLine.length && i != pattern.length) break;
     }
-
     index += 1;
   }
   return false;
-  // if (pattern.length === 1) {
-  //   return inputLine.includes(pattern);
-  // } 
-  // else if (pattern == "\\d"){
-  //   return inputLine.split("").some((c) => c >= "0" && c <= "9");
-  // } 
-  // else if (pattern == "\\w"){
-  //   return inputLine.split("").some( (c) => (c >= '0' && c <= "9") || (c >= 'a' && c<= 'z') || (c >= 'A' && c<= 'Z') || (c === '_') );
-  // } 
-  // else if (pattern.startsWith("[^") && pattern.endsWith(']')){
-  //   trimPattern = pattern.slice(2, -1);
-  //   return inputLine.split("").some( c => !trimPattern.includes(c));
-  // } 
-  // else if (pattern.startsWith('[') && pattern.endsWith(']')){
-  //   trimPattern = pattern.slice(1, -1);
-  //   return inputLine.split("").some( c => trimPattern.includes(c));
-  // } 
-  // else {
-  //   throw new Error(`Unhandled pattern ${pattern}`);
-  // }
 }
 
 function main() {
