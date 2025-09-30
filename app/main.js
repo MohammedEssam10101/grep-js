@@ -30,7 +30,7 @@ function isDigit(char){
 function isWord(char){
   return ( (char >= '0' && char <= "9") || (char >= 'a' && char <= 'z') || (char >= 'A' && char<= 'Z') || (char === '_') );
 }
-function handleLiterate(matchChar, char){
+function handleLiteral(matchChar, char){
   return [matchChar == char, i+1];
 }
 
@@ -54,12 +54,14 @@ function matchPattern(inputLine, pattern) {
         char = pattern[i-1];
         while(inputLine[j] == char){
           j++;
+          if (pattern[i+1] == char && inputLine[j] == char && inputLine[j+1] != char)
+            break;
         }
         j--;
         i++;
       }
       else{
-        [match, i] = handleLiterate(pattern[i], inputLine[j]);
+        [match, i] = handleLiteral(pattern[i], inputLine[j]);
       }
       j += 1;
 
