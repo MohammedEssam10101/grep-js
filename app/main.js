@@ -1,57 +1,65 @@
 function matchPattern(inputLine, pattern) {
-  i = 0;
-  j = 0;
-  match = true;
+  index = 0;
 
-  while (i <= pattern.length -1 && j <= inputLine.length - 1){
-    if (pattern[i] == '\\'){
-      switch (pattern[i+1]) {
-        case "d":
-          match = inputLine[j] >= '0' && inputLine[j] <= '9';
-          break;
-        case "w":
-          match = ( (inputLine[j] >= '0' && inputLine[j] <= "9") || (inputLine[j] >= 'a' && inputLine[j]<= 'z') || (inputLine[j] >= 'A' && inputLine[j]<= 'Z') || (inputLine[j] === '_') );
-          break;
-      
-        default:
-          throw new Error(`Unhandled pattern ${pattern}`);
-          break;
-      }
+  while (index <= inputLine.length -1){
+    i = 0;
+    j = index;
+    match = true;
 
-      i += 2;
-    }
-    else if (pattern[i] == '['){
-      pos = pattern.indexOf(']', i);
-
-      if (pattern[i+1] == '^'){
-        trimPattern = pattern.slice(i+1, pos);
+    while (i <= pattern.length -1 && j <= inputLine.length - 1){
+      if (pattern[i] == '\\'){
+        switch (pattern[i+1]) {
+          case "d":
+            match = inputLine[j] >= '0' && inputLine[j] <= '9';
+            break;
+          case "w":
+            match = ( (inputLine[j] >= '0' && inputLine[j] <= "9") || (inputLine[j] >= 'a' && inputLine[j]<= 'z') || (inputLine[j] >= 'A' && inputLine[j]<= 'Z') || (inputLine[j] === '_') );
+            break;
         
-        match = !trimPattern.includes(inputLine[j]);
+          default:
+            throw new Error(`Unhandled pattern ${pattern}`);
+            break;
+        }
+
+        i += 2;
       }
-      else {
-        trimPattern = pattern.slice(i, pos);
-        
-        match = trimPattern.includes(inputLine[j]);
+      else if (pattern[i] == '['){
+        pos = pattern.indexOf(']', i);
+
+        if (pattern[i+1] == '^'){
+          trimPattern = pattern.slice(i+1, pos);
+
+          match = !trimPattern.includes(inputLine[j]);
+        }
+        else {
+          trimPattern = pattern.slice(i, pos);
+
+          match = trimPattern.includes(inputLine[j]);
+        }
+
+        i = pos + 1;
+      }
+      else{
+        match = pattern[i] == inputLine[j];
+
+        i += 1;
       }
 
-      i = pos + 1;
+      j += 1;
+
+      if (!match)
+        break;
+
+      if (i == pattern.length)
+        return true;
+
+      if (j == inputLine.length && i != pattern.length)
+        break;
     }
-    else{
-      match = pattern[i] == inputLine[j];
 
-      i += 1;
-    }
-
-    j += 1;
-
-    if (j == inputLine.length && i != pattern.length)
-      match = false;
-
-    if (!match)
-      return false;
+    index += 1;
   }
-
-  return true;
+  return false;
   // if (pattern.length === 1) {
   //   return inputLine.includes(pattern);
   // } 
