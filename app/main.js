@@ -55,18 +55,16 @@ function matchPattern(inputLine, pattern) {
         [match, i] = handleLiterate(pattern[i], inputLine[j]);
       }
       j += 1;
-      if (!match) console.log("Noooooooo Maaaaaaaaaaaaaaaatch");
+      if (!match) console.log("\n---------------New Index---------------");
       // Start of string anchor '^'
       if (pattern[0] == '^' && !match) return false;
 
-      // End of string anchor '^'
-      if (pattern[0] == '^' && !match) return false;
-
       if (!match) break;
-
+      
       if (i == pattern.length && pattern[pattern.length - 1] != '$') return true;
-
-      if (i == pattern.length - 1 && j == inputLine.length - 1 && pattern[pattern.length - 1] == '$' && match) return true;
+      
+      // End of string anchor '^'
+      if (i == pattern.length - 1 && j == inputLine.length && pattern[pattern.length - 1] == '$' && match) return true;
 
       if (j == inputLine.length && i != pattern.length) break;
     }
