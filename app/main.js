@@ -3,6 +3,8 @@ function matchPattern(inputLine, pattern) {
     return inputLine.includes(pattern);
   } else if (pattern == "\\d"){
     return inputLine.split("").some((c) => c >= "0" && c <= "9");
+  } else if (pattern == "\\w"){
+    return inputLine.split("").every( (c) => (c >= '0' && c <= "9") || (c >= 'a' && c<= 'z') || (c >= 'A' && c<= 'Z') || (c === '_') );
   } else {
     throw new Error(`Unhandled pattern ${pattern}`);
   }
