@@ -5,7 +5,7 @@ function matchPattern(inputLine, pattern) {
     return inputLine.split("").some((c) => c >= "0" && c <= "9");
   } else if (pattern == "\\w"){
     return inputLine.split("").some( (c) => (c >= '0' && c <= "9") || (c >= 'a' && c<= 'z') || (c >= 'A' && c<= 'Z') || (c === '_') );
-  } else if (pattern[0] == '[' && pattern[pattern.length - 1] == ']'){
+  } else if (pattern.startsWith('[') && pattern.endsWith(']')){
     trimPattern = pattern.slice(1, -1);
     return inputLine.split("").some( c => trimPattern.includes(c));
   } else {
