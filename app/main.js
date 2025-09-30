@@ -55,7 +55,7 @@ function matchPattern(inputLine, pattern) {
         [match, i] = handleLiterate(pattern[i], inputLine[j]);
       }
       j += 1;
-
+      if (!match) console.log("Noooooooo Maaaaaaaaaaaaaaaatch");
       // Start of string anchor '^'
       if (pattern[0] == '^' && !match) return false;
 
