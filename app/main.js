@@ -1,24 +1,77 @@
 function matchPattern(inputLine, pattern) {
-  if (pattern.length === 1) {
-    return inputLine.includes(pattern);
-  } 
-  else if (pattern == "\\d"){
-    return inputLine.split("").some((c) => c >= "0" && c <= "9");
-  } 
-  else if (pattern == "\\w"){
-    return inputLine.split("").some( (c) => (c >= '0' && c <= "9") || (c >= 'a' && c<= 'z') || (c >= 'A' && c<= 'Z') || (c === '_') );
-  } 
-  else if (pattern.startsWith("[^") && pattern.endsWith(']')){
-    trimPattern = pattern.slice(2, -1);
-    return inputLine.split("").some( c => !trimPattern.includes(c));
-  } 
-  else if (pattern.startsWith('[') && pattern.endsWith(']')){
-    trimPattern = pattern.slice(1, -1);
-    return inputLine.split("").some( c => trimPattern.includes(c));
-  } 
-  else {
-    throw new Error(`Unhandled pattern ${pattern}`);
+  i = 0;
+  j = 0;
+  match = true;
+
+  while (i <= pattern.length -1 && j <= inputLine.length - 1){
+    if (pattern[i] == '\\'){
+      switch (pattern[i+1]) {
+        case "d":
+          match = inputLine[j] >= '0' && inputLine[j] <= '9';
+          break;
+        case "w":
+          match = ( (inputLine[j] >= '0' && inputLine[j] <= "9") || (inputLine[j] >= 'a' && inputLine[j]<= 'z') || (inputLine[j] >= 'A' && inputLine[j]<= 'Z') || (inputLine[j] === '_') );
+          break;
+      
+        default:
+          throw new Error(`Unhandled pattern ${pattern}`);
+          break;
+      }
+
+      i += 2;
+    }
+    else if (pattern[i] == '['){
+      pos = pattern.indexOf(']', i);
+
+      if (pattern[i+1] == '^'){
+        trimPattern = pattern.slice(i+1, pos);
+        
+        match = !trimPattern.includes(inputLine[j]);
+      }
+      else {
+        trimPattern = pattern.slice(i, pos);
+        
+        match = trimPattern.includes(inputLine[j]);
+      }
+
+      i = pos + 1;
+    }
+    else{
+      match = pattern[i] == inputLine[j];
+
+      i += 1;
+    }
+
+    j += 1;
+
+    if (j == inputLine.length && i != pattern.length)
+      match = false;
+
+    if (!match)
+      return false;
   }
+
+  return true;
+  // if (pattern.length === 1) {
+  //   return inputLine.includes(pattern);
+  // } 
+  // else if (pattern == "\\d"){
+  //   return inputLine.split("").some((c) => c >= "0" && c <= "9");
+  // } 
+  // else if (pattern == "\\w"){
+  //   return inputLine.split("").some( (c) => (c >= '0' && c <= "9") || (c >= 'a' && c<= 'z') || (c >= 'A' && c<= 'Z') || (c === '_') );
+  // } 
+  // else if (pattern.startsWith("[^") && pattern.endsWith(']')){
+  //   trimPattern = pattern.slice(2, -1);
+  //   return inputLine.split("").some( c => !trimPattern.includes(c));
+  // } 
+  // else if (pattern.startsWith('[') && pattern.endsWith(']')){
+  //   trimPattern = pattern.slice(1, -1);
+  //   return inputLine.split("").some( c => trimPattern.includes(c));
+  // } 
+  // else {
+  //   throw new Error(`Unhandled pattern ${pattern}`);
+  // }
 }
 
 function main() {
