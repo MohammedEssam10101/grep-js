@@ -55,11 +55,11 @@ function matchPattern(inputLine, pattern) {
         while(inputLine[j] == char){
           console.log("Inside of While loop");
           console.log("j before: ", j);
-          j += 1;
+          j++;
           console.log("j after: ", j);
         }
         console.log("Out of While loop");
-        j -= 1;
+        j--;
       }
       else{
         [match, i] = handleLiterate(pattern[i], inputLine[j]);
