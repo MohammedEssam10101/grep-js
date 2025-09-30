@@ -26,7 +26,7 @@ function handleCharClass(pattern, i, char){
 }
 function handleMatchOneOrMore(pattern, i, inputLine, j){
   char = pattern[i-1];
-  while(inputLine[j] == char){
+  while(char == '.' || inputLine[j] == char){
     j++;
     if (pattern[i+1] == char && inputLine[j] == char && inputLine[j+1] != char)
       break;
