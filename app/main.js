@@ -43,8 +43,7 @@ function matchPattern(inputLine, pattern) {
     console.log("index: ", inputLine[index], "\n");
     while (i <= pattern.length -1 && j <= inputLine.length - 1){
       if (i == 0 && pattern[0] == '^') i += 1;
-      console.log("pattern: ", pattern[i]);
-      console.log("input: ", inputLine[j]);
+      
       if (pattern[i] == '\\'){
         [match, i] = handleEscape(pattern, i, inputLine[j])
       }
@@ -55,7 +54,7 @@ function matchPattern(inputLine, pattern) {
         [match, i] = handleLiterate(pattern[i], inputLine[j]);
       }
       j += 1;
-      if (!match) console.log("Noooooooo Maaaaaaaaaaaaaaaatch");
+
       // Start of string anchor '^'
       if (pattern[0] == '^' && !match) return false;
 
@@ -66,7 +65,7 @@ function matchPattern(inputLine, pattern) {
 
       if (i == pattern.length && pattern[pattern.length - 1] != '$') return true;
 
-      if (pattern[pattern.length - 1] == '$' && i == pattern.length - 2 && j == inputLine.length - 1 && !match) return true;
+      if (i == pattern.length - 1 && j == inputLine.length - 1 && pattern[pattern.length - 1] == '$' && match) return true;
 
       if (j == inputLine.length && i != pattern.length) break;
     }
