@@ -25,16 +25,20 @@ function matchPattern(inputLine, pattern) {
       }
       else if (pattern[i] == '['){
         pos = pattern.indexOf(']', i);
+        console.log("index of '[' is: ", pos);
 
         if (pattern[i+1] == '^'){
-          trimPattern = pattern.slice(i+1, pos);
-
+          trimPattern = pattern.slice(i+2, pos);
+          console.log("trimmed pattern: ", trimPattern);
+          
           match = !trimPattern.includes(inputLine[j]);
         }
         else {
-          trimPattern = pattern.slice(i, pos);
+          trimPattern = pattern.slice(i+1, pos);
+          console.log("trimmed pattern: ", trimPattern);
 
           match = trimPattern.includes(inputLine[j]);
+          console.log("match: ", match);
         }
 
         i = pos + 1;
